@@ -1,0 +1,19 @@
+# application.yml example
+spring:
+  temporal:
+    connection:
+      target: 127.0.0.1:7233
+    namespace: default
+    workers:
+      - name: "IMPORT_WORKER"
+        task-queue: "IMPORT_QUEUE"
+        capacity:
+          max-concurrent-workflow-task-executors: 50
+        workflow-classes:
+          - org.example.temporaldemo.receiver.ImportWorkflowImpl
+        activity-beans:
+          - trackingActivityImpl
+
+temporal:
+  namespace: ${TEMPORAL_NAMESPACE:default}
+  retention-days: 30
